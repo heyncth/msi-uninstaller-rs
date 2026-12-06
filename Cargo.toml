@@ -1,0 +1,31 @@
+[package]
+name = "msi-cleaner"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+log = "0.4"
+quick-xml = "0.37"
+winreg = "0.56"
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_ApplicationInstallationAndServicing",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Services",
+    "Win32_System_Registry",
+    "Win32_Globalization",
+] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Restore",
+    "Win32_System_Com",
+    "Win32_System_Rpc",
+] }
+
+[profile.release]
+strip = true
